@@ -1,0 +1,472 @@
+<title>Dilnaz Bauyrzhan</title>
+<meta name="claude:search" content="Personal portfolio website of a junior Python backend developer and IT student. One dark page with a short introduction, three selected projects (two FastAPI backends and a Vue website), a plain-text tech stack list and contact details. Switch the language between English, Russian and Kazakh. Dark near-black background with a soft emerald accent. Also called developer portfolio, personal site or CV page.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: one quiet column. Section labels sit in a narrow left gutter on wide screens, like a README. */
+  :root {
+    --bg: #0B0D0C;
+    --fg: #E6EBE8;
+    --fg-soft: #B4BEB9;
+    --muted: #8C9792;
+    --line: #1F2623;
+    --accent: #38D996;
+    --accent-ink: #04140D;
+    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color-scheme: dark;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font: 400 1rem/1.65 var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Paints the phone's top safe-area strip so content never scrolls under system controls. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    z-index: 30;
+    background: var(--bg);
+  }
+
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+
+  .wrap {
+    box-sizing: border-box;
+    max-width: 58rem;
+    margin-inline: auto;
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+  }
+
+  /* ---------- Header ---------- */
+  .site-header {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 20;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.5rem; }
+  .brand { font: 500 .9rem/1 var(--font-mono); letter-spacing: .02em; }
+  .brand span { color: var(--accent); }
+  .nav { display: flex; align-items: center; gap: 1.75rem; }
+  .nav-links { display: flex; gap: 1.5rem; margin: 0; padding: 0; list-style: none; }
+  .nav-links a { font-size: .875rem; color: var(--muted); transition: color .2s ease; }
+  .nav-links a:hover { color: var(--fg); }
+  .lang { display: flex; gap: .25rem; }
+  .lang button {
+    font: 500 .75rem/1 var(--font-mono);
+    letter-spacing: .06em;
+    color: var(--muted);
+    background: none;
+    border: 0;
+    padding: .55rem .5rem;
+    cursor: pointer;
+    transition: color .2s ease;
+  }
+  .lang button:hover { color: var(--fg); }
+  .lang button[aria-pressed="true"] { color: var(--accent); }
+
+  /* ---------- Hero ---------- */
+  .hero { padding-block: clamp(3.5rem, 11vw, 7rem) clamp(3rem, 8vw, 5rem); scroll-margin-top: 4rem; }
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    font: 400 .75rem/1 var(--font-mono);
+    letter-spacing: .04em;
+    color: var(--fg-soft);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: .55rem .9rem;
+  }
+  .dot { width: .5rem; height: .5rem; border-radius: 50%; background: var(--accent); animation: breathe 3s ease-in-out infinite; }
+  .hero h1 {
+    margin: 1.75rem 0 0;
+    font: 600 clamp(2.5rem, 8vw, 4.75rem)/1.02 var(--font-body);
+    letter-spacing: -.035em;
+    text-wrap: balance;
+  }
+  .role { margin: 1.25rem 0 0; font-size: clamp(1.05rem, 2.4vw, 1.3rem); color: var(--fg-soft); text-wrap: balance; }
+  .tagline { margin: .75rem 0 0; max-width: 34rem; color: var(--muted); text-wrap: balance; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.25rem; }
+  .btn {
+    display: inline-block;
+    font: 500 .9rem/1 var(--font-body);
+    padding: .85rem 1.25rem;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    transition: transform .2s ease, border-color .2s ease, color .2s ease, background-color .2s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn-primary:hover { background: #4be3a3; border-color: #4be3a3; }
+  .btn-ghost { color: var(--fg); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  .rise { animation: rise .6s cubic-bezier(.2, .7, .2, 1) both; animation-delay: var(--d, 0s); }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes breathe { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+  /* ---------- Sections ---------- */
+  .anchor { scroll-margin-top: 3.5rem; }
+  .section { display: grid; gap: 1.25rem 3rem; padding-block: 3.5rem; border-top: 1px solid var(--line); }
+  @media (min-width: 720px) { .section { grid-template-columns: 10rem minmax(0, 1fr); } }
+  .label {
+    margin: 0;
+    padding-top: .3rem;
+    font: 500 .75rem/1.6 var(--font-mono);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .body { min-width: 0; }
+  .about p { margin: 0; max-width: 38rem; font-size: 1.15rem; line-height: 1.7; color: var(--fg-soft); }
+  .about p + p { margin-top: 1rem; color: var(--muted); font-size: 1rem; }
+
+  /* ---------- Projects ---------- */
+  .project { padding-block: 2rem; }
+  .project:first-child { padding-top: 0; }
+  .project + .project { border-top: 1px solid var(--line); }
+  .project:last-child { padding-bottom: 0; }
+  .project h3 { margin: 0; font: 600 1.45rem/1.2 var(--font-body); letter-spacing: -.015em; transition: color .2s ease; }
+  .project:hover h3 { color: var(--accent); }
+  .project .sub { margin: .35rem 0 0; font: 400 .8rem/1.5 var(--font-mono); color: var(--muted); }
+  .project .desc { margin: 1rem 0 0; max-width: 38rem; color: var(--fg-soft); }
+  .tags { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+  .tags li {
+    font: 400 .75rem/1 var(--font-mono);
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: .4rem .6rem;
+  }
+  .links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1.25rem; }
+  .ext { display: inline-flex; align-items: center; gap: .35rem; font: 500 .85rem/1.4 var(--font-mono); color: var(--accent); }
+  .ext .arrow { display: inline-block; transition: transform .2s ease; }
+  .ext:hover .arrow { transform: translate(2px, -2px); }
+  .ext:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  /* ---------- Stack ---------- */
+  .stack-tags { margin: 0; }
+  .stack-tags li { font-size: .85rem; padding: .5rem .75rem; color: var(--fg-soft); transition: color .2s ease, border-color .2s ease; }
+  .stack-tags li:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* ---------- Contact ---------- */
+  .connect { margin: 0; font: 600 clamp(1.6rem, 4vw, 2.25rem)/1.2 var(--font-body); letter-spacing: -.02em; }
+  .contact-list { margin: 1.75rem 0 0; }
+  .contact-row {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 1rem;
+    align-items: baseline;
+    padding-block: .8rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .contact-row:first-child { border-top: 1px solid var(--line); }
+  .contact-row dt { font: 400 .75rem/1.6 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .contact-row dd { margin: 0; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; overflow-wrap: anywhere; }
+  .contact-row dd a { transition: color .2s ease; }
+  .contact-row dd a:hover { color: var(--accent); }
+  .copy {
+    font: 400 .7rem/1 var(--font-mono);
+    color: var(--muted);
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: .35rem .55rem;
+    cursor: pointer;
+    transition: color .2s ease, border-color .2s ease;
+  }
+  .copy:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* ---------- Footer ---------- */
+  .footer { border-top: 1px solid var(--line); padding-block: 2rem 2.5rem; font: 400 .75rem/1.6 var(--font-mono); color: var(--muted); }
+
+  /* ---------- Small screens ---------- */
+  @media (max-width: 639px) {
+    .nav-links { display: none; }
+    .section { padding-block: 2.75rem; }
+    .contact-row { grid-template-columns: 1fr; gap: .15rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#top">Dilnaz<span>.</span>B</a>
+    <nav class="nav" aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="#about" data-i18n="nav_about">About</a></li>
+        <li><a href="#projects" data-i18n="nav_projects">Projects</a></li>
+        <li><a href="#stack" data-i18n="nav_stack">Stack</a></li>
+        <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+      </ul>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+        <button type="button" data-lang="kk" aria-pressed="false">KZ</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero" id="top">
+    <p class="status rise"><span class="dot" aria-hidden="true"></span><span data-i18n="status">Open to Internship Opportunities</span></p>
+    <h1 class="rise" style="--d:.08s">Dilnaz Bauyrzhan</h1>
+    <p class="role rise" style="--d:.16s" data-i18n="role">Python Backend Developer | IT Student</p>
+    <p class="tagline rise" style="--d:.24s" data-i18n="tagline">Building backend applications and practical web solutions.</p>
+    <div class="actions rise" style="--d:.32s">
+      <a class="btn btn-primary" href="#projects" data-i18n="btn_projects">View Projects</a>
+      <a class="btn btn-ghost" href="#contact" data-i18n="btn_contact">Contact Me</a>
+    </div>
+  </section>
+
+  <section class="wrap anchor" id="about">
+    <div class="section">
+      <h2 class="label" data-i18n="about_label">About</h2>
+      <div class="body about">
+        <p data-i18n="about_1">I'm a 3rd-year student at Jambyl Innovation High College, specializing in Backend Development.</p>
+        <p data-i18n="about_2">I work with Python, FastAPI, databases and REST APIs, developing my skills through practical projects.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap anchor" id="projects">
+    <div class="section">
+      <h2 class="label" data-i18n="projects_label">Selected Projects</h2>
+      <div class="body">
+        <article class="project">
+          <h3>HookFlow</h3>
+          <p class="sub" data-i18n="hookflow_sub">Webhook &amp; Event Delivery Platform</p>
+          <p class="desc" data-i18n="hookflow_desc">A backend application for managing webhooks, processing events and tracking delivery attempts. Includes HMAC signatures and manual retries.</p>
+          <ul class="tags" aria-label="Tech">
+            <li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>SQLAlchemy</li><li>Alembic</li><li>Docker</li><li>Pytest</li>
+          </ul>
+          <div class="links">
+            <a class="ext" href="https://github.com/zenn-dot/hookflow" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="project">
+          <h3>InsightFlow</h3>
+          <p class="sub" data-i18n="insightflow_sub">Project Management REST API</p>
+          <p class="desc" data-i18n="insightflow_desc">A backend API for managing projects and tasks with JWT authentication, database migrations and input validation.</p>
+          <ul class="tags" aria-label="Tech">
+            <li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>SQLAlchemy</li><li>Alembic</li><li>JWT</li><li>Pytest</li><li>Docker</li>
+          </ul>
+          <div class="links">
+            <a class="ext" href="https://github.com/zenn-dot/insightflow" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="project">
+          <h3>Soile Start KZ</h3>
+          <p class="sub" data-i18n="soile_sub">Website for a speech therapy center</p>
+          <p class="desc" data-i18n="soile_desc">A real website with information about services, specialists and branches, supporting Kazakh and Russian languages.</p>
+          <ul class="tags" aria-label="Tech">
+            <li>Vue 3</li><li>JavaScript</li><li>Supabase</li><li>PostgreSQL</li>
+          </ul>
+          <div class="links">
+            <a class="ext" href="https://soilestart.kz" target="_blank" rel="noopener noreferrer"><span data-i18n="live_demo">Live Demo</span> <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap anchor" id="stack">
+    <div class="section">
+      <h2 class="label" data-i18n="stack_label">Tech Stack</h2>
+      <div class="body">
+        <ul class="tags stack-tags">
+          <li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>SQLAlchemy</li><li>Alembic</li><li>JavaScript</li><li>Vue 3</li><li>HTML</li><li>CSS</li><li>Git</li><li>Docker</li><li>Pytest</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap anchor" id="contact">
+    <div class="section">
+      <h2 class="label" data-i18n="contact_label">Contact</h2>
+      <div class="body">
+        <p class="connect" data-i18n="connect">Let's connect.</p>
+        <dl class="contact-list">
+          <div class="contact-row">
+            <dt>Telegram</dt>
+            <dd><a href="https://t.me/virelwq" target="_blank" rel="noopener noreferrer">@virelwq</a></dd>
+          </div>
+          <div class="contact-row">
+            <dt data-i18n="email">Email</dt>
+            <dd>
+              <a href="mailto:dilnaz.bauyrzhan@jihc.edu.kz" id="email-text">dilnaz.bauyrzhan@jihc.edu.kz</a>
+              <button type="button" class="copy" data-copy="dilnaz.bauyrzhan@jihc.edu.kz" data-i18n="copy">Copy</button>
+            </dd>
+          </div>
+          <div class="contact-row">
+            <dt data-i18n="phone">Phone</dt>
+            <dd>
+              <a href="tel:+77007340924" id="phone-text">+7 700 734 0924</a>
+              <button type="button" class="copy" data-copy="+7 700 734 0924" data-i18n="copy">Copy</button>
+            </dd>
+          </div>
+          <div class="contact-row">
+            <dt>GitHub</dt>
+            <dd><a href="https://github.com/zenn-dot" target="_blank" rel="noopener noreferrer">github.com/zenn-dot</a></dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <span data-i18n="footer">© 2026 Dilnaz Bauyrzhan. All rights reserved.</span>
+</footer>
+
+<script>
+(function () {
+  var T = {
+    en: {
+      nav_about: "About", nav_projects: "Projects", nav_stack: "Stack", nav_contact: "Contact",
+      status: "Open to Internship Opportunities",
+      role: "Python Backend Developer | IT Student",
+      tagline: "Building backend applications and practical web solutions.",
+      btn_projects: "View Projects", btn_contact: "Contact Me",
+      about_label: "About",
+      about_1: "I'm a 3rd-year student at Jambyl Innovation High College, specializing in Backend Development.",
+      about_2: "I work with Python, FastAPI, databases and REST APIs, developing my skills through practical projects.",
+      projects_label: "Selected Projects",
+      hookflow_sub: "Webhook & Event Delivery Platform",
+      hookflow_desc: "A backend application for managing webhooks, processing events and tracking delivery attempts. Includes HMAC signatures and manual retries.",
+      insightflow_sub: "Project Management REST API",
+      insightflow_desc: "A backend API for managing projects and tasks with JWT authentication, database migrations and input validation.",
+      soile_sub: "Website for a speech therapy center",
+      soile_desc: "A real website with information about services, specialists and branches, supporting Kazakh and Russian languages.",
+      live_demo: "Live Demo",
+      stack_label: "Tech Stack",
+      contact_label: "Contact", connect: "Let's connect.",
+      email: "Email", phone: "Phone", copy: "Copy", copied: "Copied",
+      footer: "© 2026 Dilnaz Bauyrzhan. All rights reserved."
+    },
+    ru: {
+      nav_about: "Обо мне", nav_projects: "Проекты", nav_stack: "Стек", nav_contact: "Контакты",
+      status: "Рассматриваю предложения о стажировке",
+      role: "Python Backend-разработчик | Учусь на IT-специальности",
+      tagline: "Создаю backend-приложения и практичные веб-решения.",
+      btn_projects: "Смотреть проекты", btn_contact: "Связаться",
+      about_label: "Обо мне",
+      about_1: "Я учусь на 3 курсе Jambyl Innovation High College по специальности «Backend-разработка».",
+      about_2: "Работаю с Python, FastAPI, базами данных и REST API, развивая навыки на практических проектах.",
+      projects_label: "Избранные проекты",
+      hookflow_sub: "Платформа вебхуков и доставки событий",
+      hookflow_desc: "Backend-приложение для управления вебхуками, обработки событий и отслеживания попыток доставки. Включает HMAC-подписи и ручные повторы.",
+      insightflow_sub: "REST API для управления проектами",
+      insightflow_desc: "Backend API для управления проектами и задачами с JWT-аутентификацией, миграциями базы данных и валидацией входных данных.",
+      soile_sub: "Сайт логопедического центра",
+      soile_desc: "Действующий сайт с информацией об услугах, специалистах и филиалах на казахском и русском языках.",
+      live_demo: "Демо",
+      stack_label: "Технологии",
+      contact_label: "Контакты", connect: "Давайте свяжемся.",
+      email: "Эл. почта", phone: "Телефон", copy: "Копировать", copied: "Скопировано",
+      footer: "© 2026 Dilnaz Bauyrzhan. Все права защищены."
+    },
+    kk: {
+      nav_about: "Мен туралы", nav_projects: "Жобалар", nav_stack: "Стек", nav_contact: "Байланыс",
+      status: "Тағылымдамаға ашықпын",
+      role: "Python Backend әзірлеушісі | IT студенті",
+      tagline: "Backend қосымшаларын және практикалық веб-шешімдерді жасаймын.",
+      btn_projects: "Жобаларды көру", btn_contact: "Байланысу",
+      about_label: "Мен туралы",
+      about_1: "Мен Jambyl Innovation High College колледжінің 3-курс студентімін, Backend әзірлеу мамандығында оқимын.",
+      about_2: "Python, FastAPI, дерекқорлармен және REST API-мен жұмыс істеймін, дағдыларымды практикалық жобалар арқылы дамытамын.",
+      projects_label: "Таңдаулы жобалар",
+      hookflow_sub: "Вебхуктар және оқиғаларды жеткізу платформасы",
+      hookflow_desc: "Вебхуктарды басқаруға, оқиғаларды өңдеуге және жеткізу әрекеттерін бақылауға арналған backend қосымшасы. HMAC қолтаңбалары мен қолмен қайталау бар.",
+      insightflow_sub: "Жобаларды басқаруға арналған REST API",
+      insightflow_desc: "Жобалар мен тапсырмаларды басқаруға арналған backend API: JWT аутентификациясы, дерекқор миграциялары және кіріс деректерін тексеру.",
+      soile_sub: "Логопедиялық орталыққа арналған сайт",
+      soile_desc: "Қызметтер, мамандар және филиалдар туралы ақпараты бар нақты жұмыс істейтін сайт. Қазақ және орыс тілдерін қолдайды.",
+      live_demo: "Демо",
+      stack_label: "Технологиялар",
+      contact_label: "Байланыс", connect: "Байланысқа шығайық.",
+      email: "Эл. пошта", phone: "Телефон", copy: "Көшіру", copied: "Көшірілді",
+      footer: "© 2026 Dilnaz Bauyrzhan. Барлық құқықтар қорғалған."
+    }
+  };
+
+  var current = "en";
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function applyLang(lang) {
+    if (!T[lang]) lang = "en";
+    current = lang;
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var value = T[lang][el.getAttribute("data-i18n")];
+      if (value !== undefined) el.textContent = value;
+    });
+    document.querySelectorAll(".lang button").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(btn.getAttribute("data-lang") === lang));
+    });
+    try { localStorage.setItem("portfolio-lang", lang); } catch (e) {}
+  }
+
+  document.querySelectorAll(".lang button").forEach(function (btn) {
+    btn.addEventListener("click", function () { applyLang(btn.getAttribute("data-lang")); });
+  });
+
+  // Smooth in-page navigation (also works inside sandboxed frames).
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    var target = document.getElementById(link.getAttribute("href").slice(1));
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  });
+
+  // Copy buttons: clipboard first, fall back to selecting the text.
+  function selectText(el) {
+    var range = document.createRange();
+    range.selectNodeContents(el);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+  document.querySelectorAll(".copy").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var text = btn.getAttribute("data-copy");
+      function done() {
+        btn.textContent = T[current].copied;
+        setTimeout(function () { btn.textContent = T[current].copy; }, 1500);
+      }
+      function fallback() { selectText(btn.previousElementSibling); }
+      try {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } catch (e) { fallback(); }
+    });
+  });
+
+  try {
+    var saved = localStorage.getItem("portfolio-lang");
+    if (saved && saved !== "en") applyLang(saved);
+  } catch (e) {}
+})();
+</script>
